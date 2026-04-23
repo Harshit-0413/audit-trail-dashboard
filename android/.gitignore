@@ -1,0 +1,25 @@
+# Flutter/Dart
+.dart_tool/
+.packages
+build/
+
+# IDE
+.metadata
+.idea/
+*.iml
+
+# Android
+.gradle/
+/local.properties
+/captures/
+/gradlew
+/gradlew.bat
+.cxx/
+
+# Generated files
+GeneratedPluginRegistrant.java
+
+# Keystore (IMPORTANT)
+key.properties
+**/*.keystore
+**/*.jks
