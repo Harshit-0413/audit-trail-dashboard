@@ -20,7 +20,7 @@ class AuditProvider extends ChangeNotifier {
   bool get isLoading => _isLoading;
   String? get error => _error;
   String? get selectedService => _selectedService;
-  String? get selectedOutcome => selectedOutcome;
+  String? get selectedOutcome => _selectedOutcome;
 
   Future<void> loadEvents() async {
     _isLoading = true;

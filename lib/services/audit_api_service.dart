@@ -6,7 +6,7 @@ import '../models/dashboard_stats.dart';
 class AuditApiService {
   final String baseUrl;
 
-  AuditApiService({this.baseUrl = 'hhtp://10.0.2.2:8080'});
+  AuditApiService({this.baseUrl = 'http://10.0.2.2:8080'});
 
   Future<List<AuditEvent>> fetchEvents({
     String? serviceName,
@@ -17,15 +17,13 @@ class AuditApiService {
     final queryParams = {
       'page': page.toString(),
       'size': size.toString(),
-      if (serviceName != null) 'serviceName': serviceName,
-      if (outcome != null) 'outcome': outcome,
+      'serviceName': ?serviceName,
+      'outcome': ?outcome,
     };
 
-    final uri = Uri.http(
-      baseUrl.replaceAll('http://', ''),
-      '/api/events',
-      queryParams,
-    );
+    final uri = Uri.parse(
+      '$baseUrl/api/events',
+    ).replace(queryParameters: queryParams);
 
     final response = await http.get(uri);
 
@@ -39,10 +37,7 @@ class AuditApiService {
   }
 
   Future<DashboardStats> fetchStats() async {
-    final uri = Uri.http(
-      baseUrl.replaceAll('http://', ''),
-      '/api/dashboard/stats',
-    );
+    final uri = Uri.parse('$baseUrl/api/dashboard/stats');
 
     final response = await http.get(uri);
 
