@@ -55,7 +55,7 @@ class AuditProvider extends ChangeNotifier {
     loadEvents();
   }
 
-  void _setOutcomeFilter(String? outcome) {
+  void setOutcomeFilter(String? outcome) {
     _selectedOutcome = outcome;
     loadEvents();
   }
